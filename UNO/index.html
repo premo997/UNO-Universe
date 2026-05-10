@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="UNO Universe — Play all 12 UNO variants with strict official rules. Human vs AI, 2–8 players." />
+  <title>UNO Universe — All Variants</title>
+  <link rel="stylesheet" href="style.css" />
+
+<title>UNO Universe - Play All UNO Variants Online</title>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="title" content="UNO Universe - Play All UNO Variants Online">
+<meta name="description" content="Play UNO Classic, UNO Flip, UNO DOS, UNO No Mercy and more in UNO Universe. Premium multiplayer UNO experience with AI opponents and modern gameplay.">
+<meta name="keywords" content="UNO game, 
+UNO online, UNO Universe, UNO Flip, UNO DOS, UNO No Mercy, 
+multiplayer UNO, card game, AI UNO game, UNO variants,UNO game,UNO online,
+UNO Universe,
+UNO multiplayer,
+UNO AI game,
+UNO Flip online,UNO DOS online,UNO No Mercy,
+UNO Jump-In,UNO card game,
+Play UNO online,Best UNO website,
+Premium UNO game,UNO variants,
+UNO browser game,Online card game,
+Multiplayer card game,Real UNO experience,UNO with friends,
+UNO challenge game,Advanced UNO gameplay,
+AI powered UNO,Modern UNO UI,
+UNO web app,UNO game free,
+UNO strategy game,Call UNO,
+Call UNO game,call-uno.netlify.app,
+Premomayee,Premamoyee Manna,
+premo997,Premo,
+Who is Premo,Who is Premomayee,
+Premo developer,Premomayee developer,
+Premo997 developer,UNO developer Premo,
+Indian web developer,Creative frontend developer,
+Premium gaming website,JavaScript game developer,
+AI game project,Frontend developer portfolio,
+Modern gaming UI,Luxury gaming website,
+Interactive web game,Card game platform,
+Gaming experience,Responsive UNO website,
+Professional UNO platform
+">
+<meta name="author" content="Premamoyee">
+<meta name="robots" content="index, follow">
+<meta name="language" content="English">
+<meta name="theme-color" content="#060612">
+
+<link rel="canonical" href="https://call-uno.netlify.app/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://call-uno.netlify.app/">
+<meta property="og:title" content="UNO Universe - Premium UNO Experience">
+<meta property="og:description" content="Play all authentic UNO variants with advanced AI and premium UI.">
+<meta property="og:image" content="https://call-uno.netlify.app/preview.png">
+
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://call-uno.netlify.app/">
+<meta property="twitter:title" content="UNO Universe - Premium UNO Experience">
+<meta property="twitter:description" content="Play all authentic UNO variants with advanced AI and premium UI.">
+<meta property="twitter:image" content="https://call-uno.netlify.app/preview.png">
+
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="google-site-verification" content="Etzvj5OrsNMV1gNzvSfPGzhH2_nNR2ZduJYpRByUQYU" />
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"VideoGame",
+  "name":"UNO Universe",
+  "url":"https://call-uno.netlify.app/",
+  "author":{
+    "@type":"Person",
+    "name":"Premamoyee",
+    "alternateName":"premo997"
+  },
+  "genre":"Card Game",
+  "applicationCategory":"Game",
+  "operatingSystem":"Any",
+  "description":"Premium UNO game with all UNO variants and AI opponents."
+}
+</script>
+
+</head>
+<body>
+
+ <!-- LOBBY SCREEN -->
+  <div id="lobby" class="screen active">
+
+    <div class="lobby-hero">
+      <span class="logo-text">🎴 UNO Universe</span>
+      <div class="logo-subtitle">All Variants · Strict Rules · Human vs AI</div>
+    </div>
+
+    <div class="variants-section-title">Choose Your Variant</div>
+
+    <!-- Variant cards injected by JS -->
+    <div class="variants-grid" id="variantsGrid"></div>
+
+    <div class="lobby-footer">
+      2 – 8 players &nbsp;·&nbsp; Human &amp; AI opponents &nbsp;·&nbsp; 12 authentic UNO variants
+      <br>Strict official rules enforced &nbsp;·&nbsp; Challenge, Jump-In, Stack, Swap &amp; more
+    </div>
+
+  </div><!-- /#lobby -->
+
+
+       <!-- GAME SCREEN -->
+  <div id="game" class="screen">
+
+    <!-- ── Header bar ── -->
+    <header class="game-header">
+      <button class="game-back-btn" onclick="exitGame()">← Menu</button>
+
+      <div class="game-title-bar" id="gameTitleBar">UNO Classic</div>
+
+      <div class="game-meta">
+        <span class="direction-arrow" id="directionArrow">→</span>
+        <span class="deck-counter">🃏 <span id="deckCountNum">0</span></span>
+        <span id="turnNum" style="color:var(--text3);font-size:0.78rem;">Turn 1</span>
+      </div>
+    </header>
+
+    <!-- ── Players strip ── -->
+    <div class="players-strip" id="playersStrip"></div>
+
+    <!-- ── Main game table ── -->
+    <main class="game-table">
+
+      <!-- Opponent face-down hands (above piles) -->
+      <div class="opponent-hands-row" id="opponentHandsRow"></div>
+
+      <!-- Status banners -->
+      <div class="draw-stack-banner" id="drawStackBanner"></div>
+      <div class="dark-side-banner"  id="darkSideBanner"></div>
+
+      <!-- Center piles -->
+      <div class="piles-row" id="pilesRow">
+
+        <!-- Draw pile -->
+        <div class="pile-column">
+          <div class="pile-label">Draw Pile</div>
+          <div class="draw-pile-wrap" id="drawPileWrap" onclick="humanDrawCard()" title="Click to draw (D)">
+            <div class="draw-pile-back"></div>
+            <div class="draw-pile-back"></div>
+            <div class="draw-pile-back">
+              <div class="draw-pile-inner">
+                <span class="draw-pile-label">UNO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center info -->
+        <div class="center-info">
+          <div class="active-color-dot" id="activeColorDot"></div>
+          <div class="active-color-label">Active Color</div>
+          <div class="turn-num" id="turnNumMini"></div>
+        </div>
+
+        <!-- Discard pile -->
+        <div class="pile-column">
+          <div class="pile-label">Discard Pile</div>
+          <div class="discard-pile-wrap" id="discardPileWrap"></div>
+        </div>
+
+        <!-- DOS: second discard pile (hidden normally) -->
+        <div class="pile-column" id="dosSecondPileCol" style="display:none;">
+          <div class="pile-label">Pile 2</div>
+          <div class="discard-pile-wrap" id="discardPile2Wrap"></div>
+        </div>
+
+      </div><!-- /.piles-row -->
+
+      <!-- Action buttons -->
+      <div class="action-bar" id="actionBar">
+        <button class="action-btn btn-sort" onclick="sortHand()" title="Sort your hand (S)">Sort ↕</button>
+        <button class="action-btn" id="drawBtn" onclick="humanDrawCard()" title="Draw a card (D)">Draw Card</button>
+        <button class="action-btn btn-uno-call" id="unoBtn" onclick="callUno()" title="Call UNO! (U)">UNO!</button>
+        <button class="action-btn btn-challenge" id="challengeBtn" onclick="challengeUno()" title="Challenge opponent's UNO call">Challenge UNO</button>
+      </div>
+
+    </main><!-- /.game-table -->
+
+    <!-- ── Player hand ── -->
+    <section class="hand-section">
+      <div class="hand-header">
+        <span class="hand-title">Your Hand — click a card to play it</span>
+        <span class="hand-count" id="handCount">7 cards</span>
+      </div>
+      <div class="hand-cards-wrap" id="handCardsWrap"></div>
+    </section>
+
+    <!-- ── In-game overlays (fixed) ── -->
+
+    <!-- Score overlay -->
+    <div class="score-overlay" id="scoreOverlay">
+      <div class="score-overlay-title">Scores</div>
+    </div>
+
+    <!-- Game log -->
+    <div class="game-log" id="gameLog"></div>
+
+    <!-- Keyboard hint -->
+    <div class="kb-hints">
+      <span class="kb-key">U</span> UNO &nbsp;
+      <span class="kb-key">D</span> Draw &nbsp;
+      <span class="kb-key">S</span> Sort &nbsp;
+      <span class="kb-key">Esc</span> Close prompt
+    </div>
+
+  </div><!-- /#game -->
+
+
+  <!-- ══════════════════════════════════════════
+       WIN / ROUND-END SCREEN
+       ══════════════════════════════════════════ -->
+  <div id="win-screen">
+
+    <div class="win-trophy">🏆</div>
+    <div class="win-title" id="winTitle">Player Wins!</div>
+    <div class="win-subtitle" id="winSubtitle">Round complete</div>
+
+    <div class="final-score-card" id="finalScoreCard">
+      <!-- Filled by JS -->
+    </div>
+
+    <div class="win-btns">
+      <button class="btn btn-gold"    onclick="playAgain()">▶ Play Again</button>
+      <button class="btn btn-outline" onclick="exitGame()">← Main Menu</button>
+    </div>
+
+  </div><!-- /#win-screen -->
+
+<!-- Footer -->
+<!-- ══════════════════════════════════════════
+     FINAL COMPACT PREMIUM FOOTER
+     ══════════════════════════════════════════ -->
+
+<footer class="premium-footer">
+
+  <div class="footer-glow"></div>
+
+  <div class="footer-container">
+
+    <!-- LEFT -->
+    <div class="footer-brand">
+
+      <div class="uno-footer-logo-wrap">
+
+        <!-- CARD -->
+        <div class="uno-card-logo">
+
+          <div class="uno-card-inner">
+            <div class="uno-card-circle"></div>
+            <div class="uno-card-wave"></div>
+          </div>
+
+        </div>
+
+        <!-- TEXT -->
+        <h2 class="uno-footer-logo-text">
+          <span>UNO UNIVERSE</span>
+        </h2>
+
+      </div>
+
+      <p class="footer-desc">
+        The ultimate premium UNO gaming platform.
+        Play authentic UNO variants with advanced AI gameplay.
+      </p>
+
+    </div>
+
+    <!-- LINKS -->
+    <div class="footer-links">
+
+      <div class="footer-column">
+
+        <h3>GAME MODES</h3>
+
+        <a href="#">UNO Classic</a>
+        <a href="#">UNO FLIP!</a>
+        <a href="#">UNO DOS</a>
+        <a href="#">UNO No Mercy</a>
+
+      </div>
+
+      <div class="footer-column">
+
+        <h3>CONNECT</h3>
+
+        <a href="#">GitHub</a>
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">My Portfolio</a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="footer-divider"></div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+
+    <div class="footer-bottom-left">
+
+      <div class="footer-copy">
+        © 2026 UNO Universe · All rights reserved.
+      </div>
+
+      <div class="footer-warning">
+        ⚠ Educational & entertainment purpose only.
+      </div>
+    </div>
+
+    <!-- SOCIAL -->
+<div class="footer-socials">
+
+  <a href="https://github.com/premo997"
+     target="_blank"
+     class="social-btn"
+     aria-label="GitHub">
+
+    <i class="fab fa-github"></i>
+
+  </a>
+
+  <a href="https://www.linkedin.com/in/premo997/"
+     target="_blank"
+     class="social-btn"
+     aria-label="LinkedIn">
+
+    <i class="fab fa-linkedin-in"></i>
+
+  </a>
+
+  <a href="https://www.instagram.com/_premo_997"
+     target="_blank"
+     class="social-btn"
+     aria-label="Instagram">
+
+    <i class="fab fa-instagram"></i>
+
+  </a>
+
+  <a href="https://x.com/Premomayee39512"
+     target="_blank"
+     class="social-btn"
+     aria-label="X Twitter">
+
+    <i class="fab fa-x-twitter"></i>
+
+  </a>
+
+</div>
+
+  </div>
+
+</footer>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <script src="game.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "UNO Universe",
+  "short_name": "UNO Universe",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060612",
+  "theme_color": "#060612",
+  "description": "Premium UNO game with all variants.",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

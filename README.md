@@ -96,7 +96,7 @@ If you like this project, consider supporting it by sharing the project, giving 
 
 For collaboration or project discussions:
 
-Email: your-email@example.com
+Email: manna2006rupsha@gmail.com
 
 ---
 
